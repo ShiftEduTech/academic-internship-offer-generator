@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internship-Offer Letter Generator-Tool</title>
+    <meta name="description"
+        content="Generate professional Internship offer letters instantly with Melmaa Tech's secure PDF generator.">
+    <meta name="keywords" content="Offer Letter, PDF Generator, Melmaa Tech, Internship, Internship Letter">
+    <meta name="author" content="Melmaa Tech">
+    <meta name="theme-color" content="#1a365d">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.melmaa.tech/">
+    <meta property="og:title" content="Internship - Offer Letter Generator - Tool">
+    <meta property="og:description" content="Generate professional Internship offer letters instantly.">
+    <meta property="og:image" content="/melmaa-logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Internship - Offer Letter Generator - Tool">
+    <meta property="twitter:description" content="Generate professional Internship offer letters instantly.">
+    <meta property="twitter:image" content="/melmaa-logo.png">
+
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="icon" type="image/x-icon" href="/melmaa-logo.png">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- App Header -->
+        <header class="main-header">
+            <div class="header-logos">
+                <img src="/melmaa-logo.png" alt="Melmaa Tech" class="logo-brand" />
+            </div>
+            <h1>Internship - Offer Letter Generator</h1>
+        </header>
+
+        <!-- Main Form Card -->
+        <main class="glass-card">
+            <form id="offerForm">
+
+                <div class="form-section">
+                    <h2 class="section-title">Student Details</h2>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="studentName">Student Name</label>
+                            <input type="text" id="studentName" placeholder="e.g. Ramesh Polamarasetti" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="studentPin">Student PIN / ID</label>
+                            <input type="text" id="studentPin" placeholder="e.g. 23028-CM-116" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentAddress">Full Address</label>
+                        <textarea id="studentAddress" rows="2" placeholder="House No, Street, City, State, Zip..."
+                            required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="section-title">Training Program Details</h2>
+                    <div class="form-group">
+                        <label for="techFocus">Technology Focus</label>
+                        <input type="text" id="techFocus" placeholder="e.g. Full Stack Java Development" required />
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="offerDate">Offer Date</label>
+                            <input type="date" id="offerDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="duration">Duration (Months)</label>
+                            <input type="text" id="duration" placeholder="e.g. 6" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="startDate">Training Start Date</label>
+                            <input type="date" id="startDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">Training End Date</label>
+                            <input type="month" id="endDate" required />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="form-actions">
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        <span class="btn-icon">📄</span>
+                        <span class="btn-text">Generate Offer Letter PDF</span>
+                        <div class="loading-spinner hidden"></div>
+                    </button>
+                </div>
+
+            </form>
+            <div class="card-footer">
+                <p>Secure Client-Side Generation</p>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Hidden PDF Template -->
+    <div id="hidden-template-container">
+        <div id="offer-letter-template" class="pdf-template">
+
+            <!-- Watermark -->
+            <div class="watermark">
+                <img src="/melmaa-logo.png" alt="" />
+            </div>
+
+            <!-- Decorative top color bar -->
+            <div class="pdf-color-bar-top"></div>
+
+            <!-- Main A4 content area with flex layout -->
+            <div class="pdf-inner-content">
+
+                <!-- HEADER -->
+                <div class="pdf-header-section">
+                    <div class="header-logos-centered">
+                        <img src="/melmaa-logo.png" class="logo-1" alt="Melmaa" />
+                    </div>
+                    <div class="header-title-row">
+                        <h1>Official Offer Letter – Internship Program</h1>
+                        <div class="title-underline"></div>
+                    </div>
+                </div>
+
+                <!-- STUDENT + COMPANY INFO ROW -->
+                <div class="pdf-grid-row">
+                    <div class="pdf-col-left info-box">
+                        <div class="box-label">To the Candidate</div>
+                        <div class="student-name" id="pdf-name">STUDENT NAME</div>
+                        <div class="student-meta">
+                            <span>Student Id:</span> <span id="pdf-pin" class="mono-text"></span>
+                        </div>
+                        <div id="pdf-address" class="student-address"></div>
+                    </div>
+
+                    <div class="pdf-col-right company-box">
+                        <div class="company-name">Melmaa Pvt.Ltd</div>
+                        <div class="biz-web-top">www.melmaa.tech</div>
+                        <div class="date-block">
+                            <span class="date-label">DATE</span>
+                            <span id="pdf-date" class="date-val"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BODY -->
+                <div class="pdf-body-content">
+                    <div class="subject-line"><strong>Subject:</strong> Offer of Internship Opportunity</div>
+
+                    <h2 class="congrats-text">CONGRATULATIONS!</h2>
+
+                    <p class="salutation"><span id="pdf-name-body" class="bold-name">NAME</span>,</p>
+
+                    <p>We are pleased to offer you an opportunity to participate in our <span
+                            class="highlight-blue">Internship Program</span> at <strong>Melmaa
+                            Tech</strong>, focusing on <br> <span id="pdf-tech-focus" class="tech-highlight"></span>.
+                        This Program is designed specifically to provide you with practical & hands-on experience
+                        aligned with Industry Standards.</p>
+
+                    <!-- Program Details Table -->
+                    <div class="program-table-container">
+                        <div class="table-header-title">Details of the Internship Program:</div>
+                        <table class="program-table">
+                            <tbody>
+                                <tr>
+                                    <td class="label-cell">Duration</td>
+                                    <td class="value-cell"><span id="pdf-duration"></span> Months</td>
+                                </tr>
+                                <tr class="alt-row">
+                                    <td class="label-cell">Start Date</td>
+                                    <td class="value-cell"><span id="pdf-start-date"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="label-cell">End Date</td>
+                                    <td class="value-cell"><span id="pdf-end-date"></span></td>
+                                </tr>
+                                <tr class="alt-row">
+                                    <td class="label-cell">Technology Focus</td>
+                                    <td class="value-cell"><span id="pdf-tech-focus-2"></span></td>
+                                </tr>
+                                <tr>
+                                    <td class="label-cell">Certification</td>
+                                    <td class="value-cell">Upon successful completion of the program, you will be
+                                        awarded an Industry-Recognized Certification.</td>
+                                </tr>
+                                <tr class="alt-row">
+                                    <td class="label-cell">Documentation</td>
+                                    <td class="value-cell">We will provide all necessary documentation for your
+                                        academic and career requirements</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="terms-section">
+                        <div class="terms-header">Terms and Conditions:</div>
+                        <ul class="terms-list">
+                            <li>🔹A minimum of 80% attendance is mandatory to be eligible for certification.</li>
+                            <li>🔹Trainees are expected to attend all sessions and complete assigned tasks on time.
+                            </li>
+                            <li>🔹Participants will receive guidance and support from experienced trainers throughout
+                                the program.</li>
+                            <li>🔹All training materials and project work are confidential and must not be shared with
+                                external parties.</li>
+                            <li>🔹Trainees are required to maintain professional conduct and adhere to the
+                                organization’s code of ethics.</li>
+                            <li>🔹This offer is valid for 3 days from the date of issue. Failure to confirm within
+                                this period will result in automatic cancellation.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Note + Accepted By in one row -->
+                    <div class="note-accept-row">
+                        <div class="acceptance-note">
+                            <strong>Note :-</strong> Please confirm your acceptance of this offer by <span
+                                class="email-link">support@melmaa.com</span>
+                        </div>
+                        <div class="accepted-by-area">
+                            <div class="accepted-label">Accepted By,</div>
+                            <div class="accepted-sign-space">
+                                <div class="sign-watermark">✍</div>
+                                <div class="sign-hint">Sign Here</div>
+                            </div>
+                            <div class="accepted-sign-line"></div>
+                            <div class="accepted-date-row">
+                                <span class="date-label-text">Date:</span>
+                                <span class="date-fill-line"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIGNATURE + COMPANY FOOTER (anchored to bottom) -->
+                <div class="pdf-bottom-section">
+                    <div class="divider-line"></div>
+                    <div class="flow-footer-section">
+                        <div class="sign-area">
+                            <div class="sign-text-above">Best Regards,</div>
+                            <div class="sign-images">
+                                <img src="/signature.png" class="sign-img" />
+                                <img src="/stamp.png" class="stamp-img" />
+                            </div>
+                            <div class="sign-text">
+                                <div class="signer-name">P.Rama Chandra Rao</div>
+                                <div class="signer-role">Senior Technical Trainer & IT Consultant</div>
+                            </div>
+                        </div>
+
+                        <div class="company-info-card">
+                            <div class="card-logo">
+                                <img src="/melmaa-logo.png" alt="Melmaa Logo" />
+                            </div>
+                            <div class="card-details">
+                                <div class="biz-web">www.melmaa.tech</div>
+                                <div class="biz-email">support@melmaa.com</div>
+                                <div class="biz-addr">
+                                    3D-5-1/6, Western Street,<br>
+                                    1-Town, Eluru, Andhra Pradesh
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Decorative bottom color bar -->
+            <div class="pdf-color-bar-bottom"></div>
+
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
