@@ -1,292 +1,983 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-theme="light">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Internship-Offer Letter Generator-Tool</title>
+    <title>Internship Offer Letter Studio</title>
     <meta name="description"
-        content="Generate professional Internship offer letters instantly with Melmaa Tech's secure PDF generator.">
-    <meta name="keywords" content="Offer Letter, PDF Generator, Melmaa Tech, Internship, Internship Letter">
-    <meta name="author" content="Melmaa Tech">
-    <meta name="theme-color" content="#1a365d">
+        content="Generate official 2-page Internship Offer Letters instantly with live preview, QR verification, and crisp A4 PDF export." />
+    <meta name="keywords" content="Offer Letter, PDF Generator, Melmaa Tech, Internship, Academic Internship" />
+    <meta name="author" content="Melmaa Tech" />
+    <meta name="theme-color" content="#0f294a" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.melmaa.tech/">
-    <meta property="og:title" content="Internship - Offer Letter Generator - Tool">
-    <meta property="og:description" content="Generate professional Internship offer letters instantly.">
-    <meta property="og:image" content="/melmaa-logo.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.melmaatech.in/" />
+    <meta property="og:title" content="Internship Offer Letter Studio" />
+    <meta property="og:description"
+        content="Generate official 2-page Internship Offer Letters with live preview and instant PDF export." />
+    <meta property="og:image" content="/melmaa-logo.png" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Internship - Offer Letter Generator - Tool">
-    <meta property="twitter:description" content="Generate professional Internship offer letters instantly.">
-    <meta property="twitter:image" content="/melmaa-logo.png">
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Internship Offer Letter Studio" />
+    <meta property="twitter:description"
+        content="Generate official 2-page Internship Offer Letters with live preview and instant PDF export." />
+    <meta property="twitter:image" content="/melmaa-logo.png" />
 
-    <!-- Modern Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Great+Vibes&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+
     <link rel="stylesheet" href="./src/style.css" />
-    <link rel="icon" type="image/x-icon" href="/melmaa-logo.png">
+    <link rel="icon" type="image/png" href="/melmaa-logo.png" />
 </head>
 
 <body>
 
-    <div class="app-container">
+    <!-- Ambient background mesh -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 
-        <!-- App Header -->
-        <header class="main-header">
-            <div class="header-logos">
-                <img src="/melmaa-logo.png" alt="Melmaa Tech" class="logo-brand" />
+    <!-- Top Navigation Bar -->
+    <header class="studio-topbar">
+        <div class="topbar-inner">
+            <div class="brand-cluster">
+                <div class="brand-logo-wrap">
+                    <img src="/melmaa-logo.png" alt="Melmaa Tech" class="topbar-logo" />
+                </div>
+                <div class="brand-meta">
+                    <div class="brand-title-row">
+                        <span class="brand-title">Internship Offer Letter Studio</span>
+                    </div>
+                    <span class="brand-sub">Official Academic Internship Suite &bull; melmaatech.in</span>
+                </div>
             </div>
-            <h1>Internship - Offer Letter Generator</h1>
-        </header>
 
-        <!-- Main Form Card -->
-        <main class="glass-card">
-            <form id="offerForm">
+            <div class="topbar-actions">
+                <button type="button" id="sampleBtn" class="ghost-btn" title="Fill with realistic sample data">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z" />
+                    </svg>
+                    <span>Sample</span>
+                </button>
 
-                <div class="form-section">
-                    <h2 class="section-title">Student Details</h2>
-                    <div class="grid-2">
-                        <div class="form-group">
+                <button type="button" id="openDraftsBtn" class="ghost-btn" title="Saved Drafts &amp; History">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    <span>Drafts</span>
+                    <span id="draftCountBadge" class="count-badge">0</span>
+                </button>
+
+                <button type="button" id="resetBtn" class="icon-btn" title="Reset form" aria-label="Reset form">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                </button>
+
+                <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Dark / Light workspace"
+                    aria-label="Toggle workspace theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile View Switcher (only shown on narrow screens) -->
+    <div class="mobile-view-switch" role="tablist" aria-label="Workspace view">
+        <button type="button" class="mobile-tab active" data-mobile-view="editor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            Editor
+        </button>
+        <button type="button" class="mobile-tab" data-mobile-view="preview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+            Live Preview
+        </button>
+    </div>
+
+    <!-- Main Two-Column Studio -->
+    <main class="studio-workspace" data-mobile-view="editor">
+
+        <!-- LEFT: Clean Tabbed Editor Panel -->
+        <section class="editor-panel" aria-label="Document Details Editor">
+            <form id="offerForm" class="editor-shell" novalidate>
+
+                <!-- Editor Header: 3 Clean Tabs + Slim Progress Line -->
+                <div class="editor-head">
+                    <div class="editor-tabs" role="tablist" aria-label="Form Sections">
+                        <button type="button" class="editor-tab active" data-editor-tab="details" role="tab" aria-selected="true">
+                            Details
+                            <span id="completionPercent" class="tab-pct">0%</span>
+                        </button>
+                        <button type="button" class="editor-tab" data-editor-tab="options" role="tab" aria-selected="false">
+                            More
+                        </button>
+                        <button type="button" class="editor-tab" data-editor-tab="style" role="tab" aria-selected="false">
+                            Style
+                        </button>
+                    </div>
+                    <div class="slim-progress" aria-hidden="true">
+                        <div id="completionBar" class="slim-progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Hidden semantic status hooks kept clean for accessibility -->
+                <div class="sr-only" aria-live="polite">
+                    <span id="readinessDot"></span>
+                    <span id="readinessText">Fill required fields to export</span>
+                </div>
+
+                <!-- Scrollable Form Body -->
+                <div class="editor-body">
+
+                    <!-- TAB 1: Essential Details (fits cleanly on one screen!) -->
+                    <div class="editor-pane active" data-pane="details">
+                        <div class="field-group">
                             <label for="studentName">Student Name</label>
-                            <input type="text" id="studentName" placeholder="e.g. Ramesh Polamarasetti" required />
+                            <input type="text" id="studentName" placeholder="Ramesh Polamarasetti" required
+                                autocomplete="name" />
+                            <span class="field-error" id="err-studentName"></span>
                         </div>
-                        <div class="form-group">
-                            <label for="studentPin">Student PIN / ID</label>
-                            <input type="text" id="studentPin" placeholder="e.g. 23028-CM-116" required />
+
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="studentPin">Student PIN / ID <span class="opt">Optional</span></label>
+                                <input type="text" id="studentPin" class="mono-input" placeholder="23028-CM-116" />
+                                <span class="field-error" id="err-studentPin"></span>
+                            </div>
+                            <div class="field-group">
+                                <label for="duration">Duration (Months)</label>
+                                <input type="number" id="duration" min="1" max="36" step="1" placeholder="6" required />
+                                <span class="field-error" id="err-duration"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="techFocus">Technology Focus</label>
+                            <input type="text" id="techFocus" list="techSuggestions" placeholder="Full Stack Java Development" required />
+                            <datalist id="techSuggestions">
+                                <option value="Full Stack Java Development"></option>
+                                <option value="AI & Machine Learning"></option>
+                                <option value="MERN Stack Web Development"></option>
+                                <option value="Python Full Stack Development"></option>
+                                <option value="Data Science & Analytics"></option>
+                                <option value="Business Analytics"></option>
+                                <option value="Cloud Computing & DevOps"></option>
+                                <option value="Cybersecurity & Ethical Hacking"></option>
+                                <option value="Flutter Mobile App Development"></option>
+                                <option value="Software Testing & QA Automation"></option>
+                                <option value="UI/UX Design"></option>
+                                <option value="Embedded Systems & IoT"></option>
+                            </datalist>
+                            <span class="field-error" id="err-techFocus"></span>
+                            <div class="chip-row" aria-label="Quick technology presets">
+                                <button type="button" class="preset-chip" data-tech="Full Stack Java Development">Java</button>
+                                <button type="button" class="preset-chip" data-tech="AI & Machine Learning">AI / ML</button>
+                                <button type="button" class="preset-chip" data-tech="MERN Stack Web Development">MERN</button>
+                                <button type="button" class="preset-chip" data-tech="Python Full Stack Development">Python</button>
+                                <button type="button" class="preset-chip" data-tech="Data Science & Analytics">Data</button>
+                                <button type="button" class="preset-chip" data-tech="Cloud Computing & DevOps">Cloud</button>
+                            </div>
+                        </div>
+
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="offerDate">Offer / Issue Date</label>
+                                <input type="date" id="offerDate" required />
+                                <span class="field-error" id="err-offerDate"></span>
+                            </div>
+                            <div class="field-group">
+                                <label for="startDate">Start Date</label>
+                                <input type="date" id="startDate" required />
+                                <span class="field-error" id="err-startDate"></span>
+                            </div>
+                        </div>
+
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <div class="label-between">
+                                    <label for="endDate">End Date</label>
+                                    <button type="button" id="autoEndBtn" class="auto-badge" title="Click to recalculate End Date from Start Date and Duration">Auto</button>
+                                </div>
+                                <input type="month" id="endDate" required />
+                                <span class="field-error" id="err-endDate"></span>
+                            </div>
+                            <div class="field-group">
+                                <div class="label-between">
+                                    <label for="acceptanceDeadline">Deadline Date</label>
+                                    <button type="button" id="autoDeadlineBtn" class="auto-badge" title="Click to reset Deadline to Offer Date + 3 days">Auto +3d</button>
+                                </div>
+                                <input type="date" id="acceptanceDeadline" />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="studentAddress">Full Address</label>
+                            <textarea id="studentAddress" rows="2" placeholder="House No, Street, City, State, PIN..."
+                                required></textarea>
+                            <span class="field-error" id="err-studentAddress"></span>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="studentAddress">Full Address</label>
-                        <textarea id="studentAddress" rows="2" placeholder="House No, Street, City, State, Zip..."
-                            required></textarea>
+
+                    <!-- TAB 2: Optional Program & Candidate Info -->
+                    <div class="editor-pane" data-pane="options">
+                        <p class="pane-hint">Optional details for richer internship offer letters.</p>
+
+                        <div class="field-group">
+                            <label for="studentCollege">College / Institution</label>
+                            <input type="text" id="studentCollege" placeholder="Sir C.R. Reddy Polytechnic, Eluru" />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="studentEmail">Candidate Email</label>
+                            <input type="email" id="studentEmail" placeholder="student@college.edu" />
+                            <span class="field-error" id="err-studentEmail"></span>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Internship Mode</label>
+                            <div class="segmented-control" id="modeControl" role="radiogroup" aria-label="Internship Mode">
+                                <button type="button" class="seg-btn active" data-mode="On-Site">On-Site</button>
+                                <button type="button" class="seg-btn" data-mode="Hybrid">Hybrid</button>
+                                <button type="button" class="seg-btn" data-mode="Remote">Remote</button>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Program / Stipend Type</label>
+                            <div class="segmented-control" id="stipendControl" role="radiogroup" aria-label="Stipend Type">
+                                <button type="button" class="seg-btn active" data-stipend="Unpaid">Academic (Unpaid)</button>
+                                <button type="button" class="seg-btn" data-stipend="Paid">Paid Internship</button>
+                            </div>
+                        </div>
+
+                        <div class="field-group hidden" id="stipendAmountGroup">
+                            <label for="stipendAmount">Monthly Stipend</label>
+                            <input type="text" id="stipendAmount" placeholder="₹8,000 / Month" />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="roleTitle">Role / Title <span class="opt">Auto from Track</span></label>
+                            <input type="text" id="roleTitle" placeholder="e.g. Business Analytics Intern" />
+                        </div>
+
+                        <div class="field-group">
+                            <label for="reportingManager">Reporting Manager <span class="opt">Auto from Signatory</span></label>
+                            <input type="text" id="reportingManager" placeholder="e.g. Hari Krishna Vemula (Senior Business Analyst)" />
+                        </div>
                     </div>
+
+                    <!-- TAB 3: Document Styling, Signatory & Toggles -->
+                    <div class="editor-pane" data-pane="style">
+                        <div class="field-group">
+                            <label>Color Theme</label>
+                            <div class="swatch-row" role="radiogroup" aria-label="Document Accent Theme">
+                                <button type="button" class="swatch-btn active" data-doc-theme="ocean" title="Melmaa Blue">
+                                    <span class="swatch-dot" style="background: linear-gradient(135deg, #1a365d, #007cc2);"></span>
+                                    <span>Melmaa Blue</span>
+                                </button>
+                                <button type="button" class="swatch-btn" data-doc-theme="indigo" title="Royal Indigo">
+                                    <span class="swatch-dot" style="background: linear-gradient(135deg, #1e1b4b, #4f46e5);"></span>
+                                    <span>Indigo</span>
+                                </button>
+                                <button type="button" class="swatch-btn" data-doc-theme="emerald" title="Emerald Slate">
+                                    <span class="swatch-dot" style="background: linear-gradient(135deg, #064e3b, #059669);"></span>
+                                    <span>Emerald</span>
+                                </button>
+                                <button type="button" class="swatch-btn" data-doc-theme="gold" title="Executive Gold">
+                                    <span class="swatch-dot" style="background: linear-gradient(135deg, #1e293b, #b45309);"></span>
+                                    <span>Gold</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="refId">Reference ID</label>
+                            <div class="input-with-action">
+                                <input type="text" id="refId" class="mono-input" placeholder="MT-2026-INT-001" />
+                                <button type="button" id="regenRefBtn" class="inline-action-btn" title="Generate new ID">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 2v6h-6" />
+                                        <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                                        <path d="M3 22v-6h6" />
+                                        <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="field-grid-2">
+                            <div class="field-group">
+                                <label for="signerName">Signatory Name</label>
+                                <input type="text" id="signerName" value="Polamarasetti Rama Chandra Rao" />
+                            </div>
+                            <div class="field-group">
+                                <label for="signerRole">Designation</label>
+                                <input type="text" id="signerRole" value="Senior Technical Trainer & IT Consultant" />
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label>Visible Elements</label>
+                            <div class="toggle-list">
+                                <label class="switch-row">
+                                    <span>Official Stamp</span>
+                                    <input type="checkbox" id="toggleStamp" checked />
+                                    <span class="switch-track"></span>
+                                </label>
+                                <label class="switch-row">
+                                    <span>Authorized Signature</span>
+                                    <input type="checkbox" id="toggleSignature" checked />
+                                    <span class="switch-track"></span>
+                                </label>
+                                <label class="switch-row">
+                                    <span>QR Verification Code</span>
+                                    <input type="checkbox" id="toggleQR" checked />
+                                    <span class="switch-track"></span>
+                                </label>
+                                <label class="switch-row">
+                                    <span>Logo Watermark</span>
+                                    <input type="checkbox" id="toggleWatermark" checked />
+                                    <span class="switch-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="label-between">
+                                <label for="customTerms">
+                                    Key Responsibilities
+                                    <span id="respMatchBadge" class="auto-badge">Auto</span>
+                                </label>
+                                <button type="button" id="resetTermsBtn" class="text-link-btn">Sync to Track</button>
+                            </div>
+                            <textarea id="customTerms" rows="6" class="terms-editor" placeholder="Automatically generated from Technology Focus..."></textarea>
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="form-section">
-                    <h2 class="section-title">Training Program Details</h2>
-                    <div class="form-group">
-                        <label for="techFocus">Technology Focus</label>
-                        <input type="text" id="techFocus" placeholder="e.g. Full Stack Java Development" required />
-                    </div>
-
-                    <div class="grid-2">
-                        <div class="form-group">
-                            <label for="offerDate">Offer Date</label>
-                            <input type="date" id="offerDate" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="duration">Duration (Months)</label>
-                            <input type="text" id="duration" placeholder="e.g. 6" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="startDate">Training Start Date</label>
-                            <input type="date" id="startDate" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="endDate">Training End Date</label>
-                            <input type="month" id="endDate" required />
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Action Button -->
-                <div class="form-actions">
-                    <button type="submit" id="generateBtn" class="btn-primary">
-                        <span class="btn-icon">📄</span>
-                        <span class="btn-text">Generate Offer Letter PDF</span>
-                        <div class="loading-spinner hidden"></div>
+                <!-- Docked Action Footer (never overlaps inputs!) -->
+                <div class="editor-footer">
+                    <button type="submit" id="generateBtn" class="btn-export">
+                        <span class="btn-icon-svg">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                        </span>
+                        <span class="btn-text">Download Offer Letter PDF</span>
+                        <span class="loading-spinner hidden"></span>
                     </button>
+
+                    <div class="secondary-cta-row">
+                        <button type="button" id="saveDraftBtn" class="btn-secondary" title="Save snapshot to Drafts (Ctrl+S)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                <polyline points="17 21 17 13 7 13 7 21" />
+                                <polyline points="7 3 7 8 15 8" />
+                            </svg>
+                            <span>Save Draft</span>
+                        </button>
+                        <button type="button" id="printBtn" class="btn-secondary" title="Print active document">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 6 2 18 2 18 9" />
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                <rect x="6" y="14" width="12" height="8" />
+                            </svg>
+                            <span>Print</span>
+                        </button>
+                    </div>
                 </div>
 
             </form>
-            <div class="card-footer">
-                <p>Secure Client-Side Generation</p>
+        </section>
+
+        <!-- RIGHT: Live Preview Stage -->
+        <aside class="preview-panel" aria-label="Live Document Preview">
+
+            <!-- Clean Preview Toolbar -->
+            <div class="preview-toolbar">
+                <div class="preview-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                    </svg>
+                    <span>Offer Letter Preview</span>
+                    <div class="page-jump-group" role="group" aria-label="Jump to page">
+                        <button type="button" class="page-jump-btn active" data-jump-page="1" title="Scroll to Page 1">P1</button>
+                        <button type="button" class="page-jump-btn" data-jump-page="2" title="Scroll to Page 2">P2</button>
+                    </div>
+                </div>
+
+                <div class="preview-controls">
+                    <span id="paperSpecLabel" class="paper-spec desktop-only">A4 Portrait &bull; 2 Pages</span>
+                    <span id="previewRefBadge" class="sr-only">MT-2026-INT-001</span>
+
+                    <div class="zoom-group" aria-label="Preview Zoom">
+                        <button type="button" id="zoomOutBtn" class="zoom-btn" title="Zoom out">&minus;</button>
+                        <button type="button" id="zoomFitBtn" class="zoom-label" title="Fit to panel">Fit</button>
+                        <button type="button" id="zoomInBtn" class="zoom-btn" title="Zoom in">+</button>
+                    </div>
+
+                    <button type="button" id="fullscreenBtn" class="zoom-btn fullscreen-trigger" title="Fullscreen preview" aria-label="Fullscreen preview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 3 21 3 21 9" />
+                            <polyline points="9 21 3 21 3 15" />
+                            <line x1="21" y1="3" x2="14" y2="10" />
+                            <line x1="3" y1="21" x2="10" y2="14" />
+                        </svg>
+                    </button>
+                </div>
             </div>
-        </main>
 
-    </div>
+            <!-- Drafting Board Canvas -->
+            <div class="preview-viewport" id="previewViewport">
+                <div class="preview-scaler" id="previewScaler">
 
-    <!-- Hidden PDF Template -->
-    <div id="hidden-template-container">
-        <div id="offer-letter-template" class="pdf-template">
+                    <!-- ============ OFFER LETTER (2-PAGE A4 PORTRAIT STACK) ============ -->
+                    <div id="offer-pages-stack" class="doc-pages-stack">
 
-            <!-- Watermark -->
-            <div class="watermark">
-                <img src="/melmaa-logo.png" alt="" />
-            </div>
+                    <!-- ---- PAGE 1 ---- -->
+                    <div id="offer-letter-template" class="pdf-template pdf-page-sheet" data-doc-theme="ocean">
 
-            <!-- Decorative top color bar -->
-            <div class="pdf-color-bar-top"></div>
+                        <!-- Modern Corporate Letterhead Frame -->
+                        <div class="offer-frame-outer"></div>
+                        <div class="offer-corner offer-corner-tl"></div>
+                        <div class="offer-corner offer-corner-tr"></div>
+                        <div class="offer-corner offer-corner-bl"></div>
+                        <div class="offer-corner offer-corner-br"></div>
+                        <div class="pdf-color-bar-top"></div>
+                        <div class="pdf-color-bar-bottom"></div>
 
-            <!-- Main A4 content area with flex layout -->
-            <div class="pdf-inner-content">
-
-                <!-- HEADER -->
-                <div class="pdf-header-section">
-                    <div class="header-logos-centered">
-                        <img src="/melmaa-logo.png" class="logo-1" alt="Melmaa" />
-                    </div>
-                    <div class="header-title-row">
-                        <h1>Official Offer Letter – Internship Program</h1>
-                        <div class="title-underline"></div>
-                    </div>
-                </div>
-
-                <!-- STUDENT + COMPANY INFO ROW -->
-                <div class="pdf-grid-row">
-                    <div class="pdf-col-left info-box">
-                        <div class="box-label">To the Candidate</div>
-                        <div class="student-name" id="pdf-name">STUDENT NAME</div>
-                        <div class="student-meta">
-                            <span>Student Id:</span> <span id="pdf-pin" class="mono-text"></span>
-                        </div>
-                        <div id="pdf-address" class="student-address"></div>
-                    </div>
-
-                    <div class="pdf-col-right company-box">
-                        <div class="company-name">Melmaa Pvt.Ltd</div>
-                        <div class="biz-web-top">www.melmaa.tech</div>
-                        <div class="date-block">
-                            <span class="date-label">DATE</span>
-                            <span id="pdf-date" class="date-val"></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BODY -->
-                <div class="pdf-body-content">
-                    <div class="subject-line"><strong>Subject:</strong> Offer of Internship Opportunity</div>
-
-                    <h2 class="congrats-text">CONGRATULATIONS!</h2>
-
-                    <p class="salutation"><span id="pdf-name-body" class="bold-name">NAME</span>,</p>
-
-                    <p>We are pleased to offer you an opportunity to participate in our <span
-                            class="highlight-blue">Internship Program</span> at <strong>Melmaa
-                            Tech</strong>, focusing on <br> <span id="pdf-tech-focus" class="tech-highlight"></span>.
-                        This Program is designed specifically to provide you with practical & hands-on experience
-                        aligned with Industry Standards.</p>
-
-                    <!-- Program Details Table -->
-                    <div class="program-table-container">
-                        <div class="table-header-title">Details of the Internship Program:</div>
-                        <table class="program-table">
-                            <tbody>
-                                <tr>
-                                    <td class="label-cell">Duration</td>
-                                    <td class="value-cell"><span id="pdf-duration"></span> Months</td>
-                                </tr>
-                                <tr class="alt-row">
-                                    <td class="label-cell">Start Date</td>
-                                    <td class="value-cell"><span id="pdf-start-date"></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="label-cell">End Date</td>
-                                    <td class="value-cell"><span id="pdf-end-date"></span></td>
-                                </tr>
-                                <tr class="alt-row">
-                                    <td class="label-cell">Technology Focus</td>
-                                    <td class="value-cell"><span id="pdf-tech-focus-2"></span></td>
-                                </tr>
-                                <tr>
-                                    <td class="label-cell">Certification</td>
-                                    <td class="value-cell">Upon successful completion of the program, you will be
-                                        awarded an Industry-Recognized Certification.</td>
-                                </tr>
-                                <tr class="alt-row">
-                                    <td class="label-cell">Documentation</td>
-                                    <td class="value-cell">We will provide all necessary documentation for your
-                                        academic and career requirements</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Terms -->
-                    <div class="terms-section">
-                        <div class="terms-header">Terms and Conditions:</div>
-                        <ul class="terms-list">
-                            <li>🔹A minimum of 80% attendance is mandatory to be eligible for certification.</li>
-                            <li>🔹Trainees are expected to attend all sessions and complete assigned tasks on time.
-                            </li>
-                            <li>🔹Participants will receive guidance and support from experienced trainers throughout
-                                the program.</li>
-                            <li>🔹All training materials and project work are confidential and must not be shared with
-                                external parties.</li>
-                            <li>🔹Trainees are required to maintain professional conduct and adhere to the
-                                organization’s code of ethics.</li>
-                            <li>🔹This offer is valid for 3 days from the date of issue. Failure to confirm within
-                                this period will result in automatic cancellation.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Note + Accepted By in one row -->
-                    <div class="note-accept-row">
-                        <div class="acceptance-note">
-                            <strong>Note :-</strong> Please confirm your acceptance of this offer by <span
-                                class="email-link">support@melmaa.com</span>
-                        </div>
-                        <div class="accepted-by-area">
-                            <div class="accepted-label">Accepted By,</div>
-                            <div class="accepted-sign-space">
-                                <div class="sign-watermark">✍</div>
-                                <div class="sign-hint">Sign Here</div>
-                            </div>
-                            <div class="accepted-sign-line"></div>
-                            <div class="accepted-date-row">
-                                <span class="date-label-text">Date:</span>
-                                <span class="date-fill-line"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SIGNATURE + COMPANY FOOTER (anchored to bottom) -->
-                <div class="pdf-bottom-section">
-                    <div class="divider-line"></div>
-                    <div class="flow-footer-section">
-                        <div class="sign-area">
-                            <div class="sign-text-above">Best Regards,</div>
-                            <div class="sign-images">
-                                <img src="/signature.png" class="sign-img" />
-                                <img src="/stamp.png" class="stamp-img" />
-                            </div>
-                            <div class="sign-text">
-                                <div class="signer-name">P.Rama Chandra Rao</div>
-                                <div class="signer-role">Senior Technical Trainer & IT Consultant</div>
-                            </div>
+                        <!-- Watermark -->
+                        <div class="watermark" id="offer-watermark">
+                            <img src="/melmaa-logo.png" alt="" />
                         </div>
 
-                        <div class="company-info-card">
-                            <div class="card-logo">
-                                <img src="/melmaa-logo.png" alt="Melmaa Logo" />
+                        <div class="pdf-inner-content p1-inner">
+
+                            <!-- CORPORATE LETTERHEAD HEADER (matches Page 2) -->
+                            <header class="p1-header">
+                                <div class="p1-brand">
+                                    <img src="/melmaa-logo.png" class="p1-logo" alt="Melmaa Tech" />
+                                    <div class="p2-brand-divider"></div>
+                                    <div>
+                                        <div class="p1-brand-name">Melmaa Tech</div>
+                                        <div class="p1-brand-sub">Industry Training &amp; IT Solutions &bull; www.melmaatech.in</div>
+                                    </div>
+                                </div>
+                                <div class="p2-header-meta">
+                                    <div class="p2-meta-row"><span>Ref ID</span><strong id="pdf-ref-id" class="mono-text">MT-2026-INT-001</strong></div>
+                                    <div class="p2-meta-row"><span>Issued</span><strong id="pdf-date">--/--/----</strong></div>
+                                    <div class="p2-meta-row"><span>Status</span><strong class="p1-conf-tag">Confidential</strong></div>
+                                </div>
+                            </header>
+
+                            <!-- DOCUMENT TITLE STRIP -->
+                            <div class="p1-title-bar">
+                                <h1 class="p1-doc-title">Internship Offer Letter</h1>
+                                <span class="mode-pill" id="pdf-mode-pill">On-Site</span>
                             </div>
-                            <div class="card-details">
-                                <div class="biz-web">www.melmaa.tech</div>
-                                <div class="biz-email">support@melmaa.com</div>
-                                <div class="biz-addr">
-                                    3D-5-1/6, Western Street,<br>
-                                    1-Town, Eluru, Andhra Pradesh
+
+                            <!-- ADDRESSEE BLOCK -->
+                            <section class="p1-addressee">
+                                <div class="p1-addr-label">To</div>
+                                <div class="p1-student-name" id="pdf-name">STUDENT NAME</div>
+                                <div class="p1-student-meta hidden" id="pdf-meta-row">
+                                    <span id="pdf-pin-wrap" class="hidden">Student ID: <strong id="pdf-pin" class="mono-text"></strong></span>
+                                    <span class="p1-college-inline hidden" id="pdf-college"></span>
+                                </div>
+                                <div id="pdf-address" class="p1-student-address">Candidate Full Address, City, State</div>
+                                <div class="p1-student-email hidden" id="pdf-email"></div>
+                            </section>
+
+                            <!-- SUBJECT LINE -->
+                            <div class="p1-subject-bar">
+                                <span class="p1-subj-key">Subject</span>
+                                <span class="p1-subj-val">Offer of Internship &mdash; <strong id="pdf-tech-focus-subj">Full Stack Java Development</strong></span>
+                            </div>
+
+                            <!-- SALUTATION & EXECUTIVE BODY -->
+                            <div class="p1-letter-body">
+                                <p class="p1-salutation">Dear <strong id="pdf-name-body">STUDENT NAME</strong>,</p>
+                                <p>
+                                    We are pleased to extend to you an offer for an academic internship at
+                                    <strong>Melmaa Tech</strong>, specializing in
+                                    <strong id="pdf-tech-focus">Full Stack Java Development</strong>.
+                                    This structured engagement is designed to provide hands-on industry exposure,
+                                    real-time project experience, and mentorship aligned with contemporary IT engineering standards.
+                                </p>
+                                <p>
+                                    Your internship is scheduled to commence on <strong id="pdf-start-body">--/--/----</strong>
+                                    and conclude in <strong id="pdf-end-body">--/----</strong>, for a total duration of
+                                    <strong id="pdf-duration-body">6</strong> months. We are confident that your dedication
+                                    and contribution will add meaningful value while accelerating your technical and professional growth.
+                                </p>
+                            </div>
+
+                            <!-- SECTION 01: INTERNSHIP HIGHLIGHTS -->
+                            <section class="p2-corp-section p1-section">
+                                <div class="p2-corp-head">
+                                    <span class="p2-sec-num">01</span>
+                                    <h2 class="p2-corp-title">Internship Highlights</h2>
+                                    <span class="p2-sec-rule"></span>
+                                </div>
+
+                                <div class="p1-highlights-list">
+                                    <div class="p1-hl-row">
+                                        <span class="p1-hl-key">Role/Title</span>
+                                        <span class="p1-hl-colon">:</span>
+                                        <span class="p1-hl-val" id="pdf-role-title">Full Stack Java Development Intern</span>
+                                    </div>
+                                    <div class="p1-hl-row">
+                                        <span class="p1-hl-key">Location</span>
+                                        <span class="p1-hl-colon">:</span>
+                                        <span class="p1-hl-val" id="pdf-mode-cell">On-Site Mode</span>
+                                    </div>
+                                    <div class="p1-hl-row">
+                                        <span class="p1-hl-key">Duration</span>
+                                        <span class="p1-hl-colon">:</span>
+                                        <span class="p1-hl-val" id="pdf-duration-full">6 Months</span>
+                                    </div>
+                                    <div class="p1-hl-row" id="pdf-stipend-row">
+                                        <span class="p1-hl-key">Stipend</span>
+                                        <span class="p1-hl-colon">:</span>
+                                        <span class="p1-hl-val" id="pdf-stipend-cell">As Per Company Policy - Unpaid</span>
+                                    </div>
+                                    <div class="p1-hl-row">
+                                        <span class="p1-hl-key">Reporting Manager</span>
+                                        <span class="p1-hl-colon">:</span>
+                                        <span class="p1-hl-val" id="pdf-reporting-manager">Polamarasetti Rama Chandra Rao (Senior Technical Trainer &amp; IT Consultant)</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- SECTION 02: KEY RESPONSIBILITIES -->
+                            <section class="p2-corp-section p1-section">
+                                <div class="p2-corp-head">
+                                    <span class="p2-sec-num">02</span>
+                                    <h2 class="p2-corp-title">Key Responsibilities</h2>
+                                    <span class="p2-sec-rule"></span>
+                                </div>
+                                <div class="p1-resp-intro">During the course of your internship, your primary responsibilities will include:</div>
+                                <ol class="p1-resp-list" id="pdf-terms-list"></ol>
+                            </section>
+
+                            <!-- SUBTLE PAGE CONTINUATION LINE -->
+                            <div class="p1-continue-note">
+                                <span>Please review the Terms and Conditions, Onboarding Documents, and Acceptance on Page 2.</span>
+                                <span class="p1-page-num">Page 1 of 2</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ---- PAGE 2 ---- -->
+                    <div id="offer-letter-page-2" class="pdf-template pdf-page-sheet" data-doc-theme="ocean">
+
+                        <!-- Matching Modern Corporate Letterhead Frame -->
+                        <div class="offer-frame-outer"></div>
+                        <div class="offer-corner offer-corner-tl"></div>
+                        <div class="offer-corner offer-corner-tr"></div>
+                        <div class="offer-corner offer-corner-bl"></div>
+                        <div class="offer-corner offer-corner-br"></div>
+                        <div class="pdf-color-bar-top"></div>
+                        <div class="pdf-color-bar-bottom"></div>
+
+                        <!-- Watermark -->
+                        <div class="watermark" id="offer-p2-watermark">
+                            <img src="/melmaa-logo.png" alt="" />
+                        </div>
+
+                        <div class="pdf-inner-content p2-inner">
+
+                            <!-- Compact Corporate Continuation Header -->
+                            <div class="p2-header">
+                                <div class="p2-brand">
+                                    <img src="/melmaa-logo.png" alt="Melmaa Tech" class="p2-logo" />
+                                    <div class="p2-brand-divider"></div>
+                                    <div>
+                                        <div class="p2-header-title">Melmaa Tech</div>
+                                        <div class="p2-header-sub">Internship Offer Letter &bull; Terms, Onboarding &amp; Acceptance</div>
+                                    </div>
+                                </div>
+                                <div class="p2-header-meta">
+                                    <div class="p2-meta-row"><span>Ref ID</span><strong id="pdf-p2-ref" class="mono-text">MT-2026-INT-001</strong></div>
+                                    <div class="p2-meta-row"><span>Issued</span><strong id="pdf-p2-date">--/--/----</strong></div>
                                 </div>
                             </div>
+
+                            <!-- Corporate Page 2 Content Area -->
+                            <div class="p2-body" id="pdf-page2-content">
+
+                                <!-- SECTION 01: TERMS AND CONDITIONS -->
+                                <section class="p2-corp-section">
+                                    <div class="p2-corp-head">
+                                        <span class="p2-sec-num">01</span>
+                                        <h3 class="p2-corp-title">Terms and Conditions</h3>
+                                        <span class="p2-sec-rule"></span>
+                                    </div>
+
+                                    <div class="p2-clause-grid">
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">1. Nature of Engagement &amp; Future Opportunities</div>
+                                            <p>This internship is a fixed-term academic training program and does not constitute permanent employment with <strong>Melmaa Tech</strong> Exceptional performance may be considered for future career or project opportunities.</p>
+                                        </div>
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">2. Attendance &amp; Program Schedule</div>
+                                            <p>A minimum of <strong>90% attendance</strong> across assigned training sessions, labs, and project reviews is mandatory to remain in good standing and qualify for successful completion and certification.</p>
+                                        </div>
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">3. Professional Conduct &amp; Ethics</div>
+                                            <p>Interns are expected to maintain punctuality, proactive learning, professional communication, and strict adherence to company policies, workplace discipline, and the organizational code of ethics.</p>
+                                        </div>
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">4. Confidentiality &amp; Intellectual Property</div>
+                                            <p>All source code, datasets, training materials, workflows, and project deliverables are confidential property of <strong>Melmaa Tech</strong> and must not be copied, published, or shared externally without written approval.</p>
+                                        </div>
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">5. Academic Obligations &amp; Reporting</div>
+                                            <p>Interns shall fulfill assigned milestones on schedule and are responsible for submitting required progress logs, evaluations, and final project reports to their academic institution within stipulated deadlines.</p>
+                                        </div>
+                                        <div class="p2-clause-card">
+                                            <div class="p2-clause-title">6. Certification, Feedback &amp; Termination</div>
+                                            <p>Upon satisfactory evaluation, an industry-recognized <strong>Completion Certificate</strong> and performance feedback will be issued. The company reserves the right to revoke this offer for misconduct, breach of policy, or unexcused absence.</p>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- SECTION 02: DOCUMENTS REQUIRED -->
+                                <section class="p2-corp-section">
+                                    <div class="p2-corp-head">
+                                        <span class="p2-sec-num">02</span>
+                                        <h3 class="p2-corp-title">Documents Required for Onboarding</h3>
+                                        <span class="p2-sec-rule"></span>
+                                    </div>
+
+                                    <p class="p2-corp-intro">Please submit clear, self-attested digital or printed copies of the following documents during registration:</p>
+
+                                    <div class="p2-doc-grid">
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">Internship Registration Form <span class="p2-req-tag">Required</span></div>
+                                                <div class="p2-doc-desc">Duly filled and approved by your institution</div>
+                                            </div>
+                                        </div>
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">Government-Issued Photo ID <span class="p2-req-tag">Required</span></div>
+                                                <div class="p2-doc-desc">Aadhaar Card, Passport, or Driving License</div>
+                                            </div>
+                                        </div>
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">College Approval / NOC Letter <span class="p2-req-tag">Required</span></div>
+                                                <div class="p2-doc-desc">Issued by HoD or Training &amp; Placement Cell</div>
+                                            </div>
+                                        </div>
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">College ID Card Copy <span class="p2-req-tag">Required</span></div>
+                                                <div class="p2-doc-desc">Valid front and back student identity card</div>
+                                            </div>
+                                        </div>
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">PAN Card Copy <span class="p2-req-tag">Required</span></div>
+                                                <div class="p2-doc-desc">For official identity &amp; verification records</div>
+                                            </div>
+                                        </div>
+                                        <div class="p2-doc-item">
+                                            <span class="p2-checkbox" aria-hidden="true"></span>
+                                            <div class="p2-doc-text">
+                                                <div class="p2-doc-name">Passport-Size Photographs <span class="p2-opt-tag">2 Copies</span></div>
+                                                <div class="p2-doc-desc">Recent color photos (digital or print)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- SUBMISSION NOTICE CALLOUT -->
+                                <div class="p2-notice-bar">
+                                    <div class="p2-notice-left">
+                                        <div class="p2-notice-label">Confirmation &amp; Submission</div>
+                                        <p>Sign, scan, and return this page along with your onboarding documents to confirm your internship placement. We look forward to welcoming you to <strong>Melmaa Tech</strong>.</p>
+                                    </div>
+                                    <div class="p2-notice-meta">
+                                        <div class="p2-notice-row">
+                                            <span class="p2-nkey">Send To</span>
+                                            <strong class="p2-link">support@melmaa.com</strong>
+                                        </div>
+                                        <div class="p2-notice-row">
+                                            <span class="p2-nkey">Attention</span>
+                                            <div class="p2-nval-stack">
+                                                <strong id="pdf-p2-signer-inline">Polamarasetti Rama Chandra Rao</strong>
+                                                <span id="pdf-p2-signer-role-inline" class="p2-nrole">Senior Technical Trainer &amp; IT Consultant</span>
+                                            </div>
+                                        </div>
+                                        <div class="p2-notice-row">
+                                            <span class="p2-nkey">Deadline</span>
+                                            <strong id="pdf-p2-deadline" class="p2-ndeadline">-- Month ----</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SECTION 03: ACKNOWLEDGMENT & ACCEPTANCE -->
+                                <section class="p2-corp-section p2-ack-corp">
+                                    <div class="p2-corp-head">
+                                        <span class="p2-sec-num">03</span>
+                                        <h3 class="p2-corp-title">Acknowledgment and Acceptance</h3>
+                                        <span class="p2-sec-rule"></span>
+                                    </div>
+
+                                    <div class="p2-ack-box">
+                                        <p class="p2-ack-decl">
+                                            I, <strong id="pdf-p2-student-name" class="p2-student-name">STUDENT NAME</strong>,
+                                            hereby confirm that I have carefully read, understood, and accepted all terms, conditions,
+                                            and policies set forth in this Internship Offer Letter. I commit to upholding professional
+                                            conduct, safeguarding confidentiality, and fulfilling all assigned responsibilities throughout
+                                            the internship period.
+                                        </p>
+
+                                        <div class="p2-sign-grid">
+                                            <div class="p2-sign-field p2-sign-full">
+                                                <span class="p2-sign-key">Candidate Name</span>
+                                                <span class="p2-sign-val" id="pdf-p2-name-sign">STUDENT NAME</span>
+                                            </div>
+                                            <div class="p2-sign-field p2-sign-blank">
+                                                <span class="p2-sign-key">Candidate Signature</span>
+                                                <span class="p2-sign-line"></span>
+                                            </div>
+                                            <div class="p2-sign-field p2-sign-blank">
+                                                <span class="p2-sign-key">Date &amp; Place</span>
+                                                <span class="p2-sign-line"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                            </div>
+
+                            <!-- SIGNATURE + QR + COMPANY FOOTER (moved from Page 1) -->
+                            <div class="pdf-bottom-section">
+                                <div class="divider-line"></div>
+                                <div class="flow-footer-section">
+                                    <div class="sign-area">
+                                        <div class="sign-text-above">Best Regards,</div>
+                                        <div class="sign-images">
+                                            <img src="/RCR_Signature.png" class="sign-img" id="offer-sign-img" alt="Authorized Signature" />
+                                            <img src="/stamp.png" class="stamp-img" id="offer-stamp-img" alt="Official Stamp" />
+                                        </div>
+                                        <div class="sign-text">
+                                            <div class="signer-name" id="pdf-signer-name">Polamarasetti Rama Chandra Rao</div>
+                                            <div class="signer-role" id="pdf-signer-role">Senior Technical Trainer &amp; IT Consultant</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="footer-right-cluster">
+                                        <div class="qr-verify-box" id="offer-qr-box">
+                                            <img id="offer-qr-img" class="qr-img" alt="" />
+                                            <div class="qr-caption">
+                                                <span class="qr-title">VERIFY</span>
+                                                <span class="qr-sub">Scan ID</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="company-info-card">
+                                            <div class="card-logo">
+                                                <img src="/melmaa-logo.png" alt="Melmaa Logo" />
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="biz-web">www.melmaatech.in</div>
+                                                <div class="biz-email">support@melmaa.com</div>
+                                                <div class="biz-addr">
+                                                    3D-5-1/6,Westren Street,1-Town,Eluru,<br />
+                                                    West Godavari,Andhra Pradesh,534001,India
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
+                    </div>
+
+                    </div><!-- /#offer-pages-stack -->
+
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Slide-Over Saved Drafts Drawer -->
+    <div class="drawer-backdrop hidden" id="draftsBackdrop"></div>
+    <aside class="drafts-drawer hidden" id="draftsDrawer" aria-label="Saved Drafts" aria-modal="true" role="dialog">
+        <div class="drawer-header">
+            <div>
+                <h2 class="drawer-title">Saved Drafts</h2>
+                <p class="drawer-subtitle">Stored locally in your browser</p>
+            </div>
+            <button type="button" id="closeDraftsBtn" class="icon-btn" aria-label="Close drafts drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-tools">
+            <input type="search" id="draftSearchInput" class="drawer-search" placeholder="Search by name, PIN or track..." />
+            <div class="drawer-tool-btns">
+                <button type="button" id="exportJsonBtn" class="mini-btn" title="Export drafts as JSON">Export JSON</button>
+                <label class="mini-btn file-label" title="Import drafts JSON">
+                    Import JSON
+                    <input type="file" id="importJsonInput" accept="application/json" hidden />
+                </label>
+                <button type="button" id="clearDraftsBtn" class="mini-btn danger-btn">Clear All</button>
+            </div>
+        </div>
+
+        <div class="drawer-list" id="draftsList"></div>
+    </aside>
+
+    <!-- Fullscreen Preview Modal -->
+    <div class="fullscreen-modal hidden" id="fullscreenModal" aria-modal="true" role="dialog" aria-label="Fullscreen Document Preview">
+        <div class="fs-topbar">
+            <div class="fs-title-group">
+                <span id="fsDocTitle" class="fs-title">Offer Letter Preview</span>
+                <span id="fsPaperSpec" class="paper-spec">A4 Portrait</span>
+            </div>
+            <div class="fs-actions">
+                <button type="button" id="fsDownloadBtn" class="btn-export btn-export-sm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span>Download PDF</span>
+                </button>
+                <button type="button" id="closeFullscreenBtn" class="icon-btn" aria-label="Close fullscreen preview">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="fs-stage" id="fsStage"></div>
+    </div>
+
+    <!-- Slide-Over Manage Technology Focus Tracks Drawer -->
+    <div class="drawer-backdrop hidden" id="tracksBackdrop"></div>
+    <aside class="drafts-drawer hidden" id="tracksDrawer" aria-label="Manage Technology Focus Tracks" aria-modal="true" role="dialog">
+        <div class="drawer-header">
+            <div>
+                <h2 class="drawer-title">Technology Focus Tracks</h2>
+                <p class="drawer-subtitle" id="tracksSubtitle">Add custom tracks &amp; responsibilities</p>
+            </div>
+            <button type="button" id="closeTracksBtn" class="icon-btn" aria-label="Close tracks manager">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="tracks-drawer-body">
+            <form id="customTrackForm" class="track-form-card" novalidate>
+                <div class="track-form-title" id="trackFormTitle">Add New Track</div>
+
+                <div class="field-group">
+                    <label for="trackValueInput">Track Name</label>
+                    <input type="text" id="trackValueInput" placeholder="e.g. Blockchain &amp; Web3 Development" required />
+                </div>
+
+                <div class="field-grid-2">
+                    <div class="field-group">
+                        <label for="trackChipInput">Chip Label</label>
+                        <input type="text" id="trackChipInput" placeholder="e.g. Web3 (optional)" maxlength="14" />
+                    </div>
+                    <div class="field-group">
+                        <label for="trackKeywordsInput">Match Keywords</label>
+                        <input type="text" id="trackKeywordsInput" placeholder="web3, solidity" />
                     </div>
                 </div>
 
+                <div class="field-group">
+                    <label for="trackItemsInput">Key Responsibilities (one per line)</label>
+                    <textarea id="trackItemsInput" rows="5" class="terms-editor" placeholder="Enter 4–6 responsibilities, one per line..."></textarea>
+                </div>
+
+                <div class="track-form-actions">
+                    <button type="submit" id="saveTrackBtn" class="btn-export btn-export-sm track-save-btn">Save Track</button>
+                    <button type="button" id="cancelTrackEditBtn" class="mini-btn hidden">Cancel</button>
+                </div>
+            </form>
+
+            <div class="custom-tracks-section">
+                <div class="custom-tracks-head">
+                    <span>All Tracks <span id="customTracksCount" class="count-badge">0</span></span>
+                    <button type="button" id="restoreTracksBtn" class="text-link-btn">Restore Defaults</button>
+                </div>
+                <input type="search" id="trackSearchInput" class="drawer-search" placeholder="Search tracks or keywords..." />
+                <div id="customTracksList" class="custom-tracks-list"></div>
             </div>
-
-            <!-- Decorative bottom color bar -->
-            <div class="pdf-color-bar-bottom"></div>
-
         </div>
-    </div>
+    </aside>
+
+    <!-- Dedicated Print Container -->
+    <div id="print-mount" aria-hidden="true"></div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
     <script type="module" src="/src/main.js"></script>
 </body>
